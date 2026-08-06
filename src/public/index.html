@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivilSmart | Concrete Mix & Material Cost Estimator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <div class="hero-overlay"></div>
+    <header class="hero container py-5">
+      <div class="hero-badge"><i class="fa-solid fa-building-wheat me-2"></i>CivilSmart Estimator</div>
+      <div class="row align-items-center g-4 mt-2">
+        <div class="col-lg-7">
+          <p class="eyebrow">Concrete mix planning made simple</p>
+          <h1>Concrete Mix & Material Cost Estimator</h1>
+          <p class="hero-copy">Enter your project details, choose a concrete grade, and calculate material quantities with a clean cost breakdown in seconds.</p>
+          <div class="hero-stats">
+            <div><span>M20</span><small>1:1.5:3</small></div>
+            <div><span>M25</span><small>1:1:2</small></div>
+            <div><span>M30</span><small>1:0.75:1.5</small></div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="hero-card shadow-lg">
+            <div class="hero-card-top">Project Dashboard</div>
+            <div class="hero-card-body">
+              <p class="mb-2">Fast validation</p>
+              <p class="mb-2">Accurate mix ratios</p>
+              <p class="mb-0">Professional estimate output</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container pb-5">
+      <div class="row g-4">
+        <div class="col-xl-7">
+          <section class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2>Estimate Input</h2>
+                <p>Fill in the project details below.</p>
+              </div>
+            </div>
+            <form id="estimateForm" class="row g-3" novalidate>
+              <div class="col-12">
+                <label class="form-label" for="projectName">Project Name</label>
+                <input type="text" class="form-control" id="projectName" name="projectName" placeholder="e.g. Ground Floor Slab" />
+                <div class="invalid-feedback"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="concreteGrade">Concrete Grade</label>
+                <select class="form-select" id="concreteGrade" name="concreteGrade">
+                  <option value="">Select grade</option>
+                  <option value="M20">M20</option>
+                  <option value="M25">M25</option>
+                  <option value="M30">M30</option>
+                </select>
+                <div class="invalid-feedback"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="concreteVolume">Required Concrete Volume (m³)</label>
+                <input type="number" step="0.01" min="0" class="form-control" id="concreteVolume" name="concreteVolume" placeholder="e.g. 12.5" />
+                <div class="invalid-feedback"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="cementPrice">Cement Price per Bag</label>
+                <input type="number" step="0.01" min="0" class="form-control" id="cementPrice" name="cementPrice" placeholder="e.g. 420" />
+                <div class="invalid-feedback"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="sandPrice">Sand Price per m³</label>
+                <input type="number" step="0.01" min="0" class="form-control" id="sandPrice" name="sandPrice" placeholder="e.g. 1600" />
+                <div class="invalid-feedback"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="aggregatePrice">Aggregate Price per m³</label>
+                <input type="number" step="0.01" min="0" class="form-control" id="aggregatePrice" name="aggregatePrice" placeholder="e.g. 1800" />
+                <div class="invalid-feedback"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="labourCost">Labour Cost</label>
+                <input type="number" step="0.01" min="0" class="form-control" id="labourCost" name="labourCost" placeholder="e.g. 5000" />
+                <div class="invalid-feedback"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="gstPercentage">GST Percentage</label>
+                <input type="number" step="0.01" min="0" class="form-control" id="gstPercentage" name="gstPercentage" placeholder="e.g. 18" />
+                <div class="invalid-feedback"></div>
+              </div>
+
+              <div class="col-12 d-flex gap-3 align-items-center mt-2">
+                <button type="submit" class="btn btn-warning btn-lg px-4" id="calculateBtn">Calculate Estimate</button>
+                <button type="button" class="btn btn-outline-light btn-lg" id="resetBtn">Reset</button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <div class="col-xl-5">
+          <section class="panel-card result-card h-100">
+            <div class="panel-header">
+              <div>
+                <h2>Result Summary</h2>
+                <p>Material quantities and project cost appear here.</p>
+              </div>
+            </div>
+
+            <div id="statusAlert" class="alert alert-info">Submit the form to generate an estimate.</div>
+
+            <div id="resultBody" class="result-empty">
+              <div class="result-placeholder">
+                <i class="fa-solid fa-calculator"></i>
+                <p>No estimate generated yet.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
